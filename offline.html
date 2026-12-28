@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f6f7"><title>论文与工程数据计算器</title><style>
+:root{font-family:"DM Sans","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202b31;background:#f2f5f5;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#202b31;--muted:#75848a;--line:#e4eaeb;--accent:#087f72;--accent-dark:#06695f;--wash:#eaf5f2;--shadow:0 12px 35px rgba(32,61,62,.045)}*{box-sizing:border-box}body{margin:0;min-width:320px;padding:52px 24px 36px;background:radial-gradient(ellipse at 50% -150px,#e6f4f0 0,transparent 55%),#f2f5f5}.shell{max-width:860px;margin:0 auto}header{display:flex;align-items:center;gap:17px;margin:0 4px 34px}.brand-mark{width:53px;height:53px;display:grid;place-items:center;border-radius:16px;background:#d9eee8;color:var(--accent);font-size:30px;font-weight:600;box-shadow:inset 0 0 0 1px #cce5de}.eyebrow{margin:0 0 5px;color:#72918b;font-size:10px;font-weight:700;letter-spacing:1.55px}h1{font-size:24px;letter-spacing:-.6px;margin:0;font-weight:650}h2{font-size:16px;margin:0;font-weight:650}.subtitle{font-size:12px;color:var(--muted);margin:7px 0 0}.header-note{margin-left:auto;text-align:right;font-size:12px;color:#5a7771;line-height:1.8}.header-note span{font-size:10px;color:#91a09e}.panel{background:#fff;border:1px solid #e8eded;border-radius:15px;box-shadow:var(--shadow);padding:26px 29px}.calculator{margin-bottom:16px}.section-title,.section-title>div{display:flex;align-items:center}.section-title{justify-content:space-between;margin-bottom:23px}.section-title>div{gap:10px}.step{color:#8aa49f;font-size:10px;font-weight:700;letter-spacing:1px}.microcopy{color:#96a2a3;font-size:11px}.operand-grid{display:grid;grid-template-columns:1fr 42px 1fr;align-items:end;gap:13px}.field-label,fieldset legend,.precision>span{display:block;color:#53656a;font-size:12px;font-weight:600;margin-bottom:8px}.input-row{height:51px;display:flex;border:1px solid #dfe7e7;border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s}.input-row:focus-within{border-color:#72b9ad;box-shadow:0 0 0 3px #e9f5f2}.input-row input{min-width:0;flex:1;border:0;background:transparent;padding:0 13px;color:var(--ink);font:500 16px inherit;outline:0}.input-row input::placeholder{color:#b4c0c1}.input-row select{max-width:118px;width:32%;border:0;border-left:1px solid #e9eeee;border-radius:0 8px 8px 0;background:#f9fbfb;color:#506469;padding:0 9px;font:500 12px inherit;outline:0}.operator-chip{align-self:center;justify-self:center;margin-top:18px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #e4ebeb;border-radius:50%;color:#74888a;font-size:14px}.options-row{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-top:23px}fieldset{border:0;padding:0;margin:0;min-width:0}fieldset legend{padding:0}.segmented{display:flex;padding:3px;background:#f3f6f6;border-radius:7px;gap:2px}.segmented button{border:0;background:transparent;border-radius:5px;padding:8px 12px;color:#718084;font:500 11px inherit;cursor:pointer;transition:all .12s}.segmented button b{margin-left:5px;font-size:13px;font-weight:600}.segmented button.active{background:#fff;color:var(--accent-dark);box-shadow:0 1px 3px #dce5e4}.precision{min-width:220px}.precision-control{display:flex;align-items:center;gap:10px}.precision select{border:1px solid var(--line);border-radius:6px;background:#fff;color:#44575a;height:34px;padding:0 9px;font:500 12px inherit}.precision-control span{font-size:10px;color:#98a3a4}.actions{display:flex;align-items:center;gap:13px;margin-top:24px}.primary{border:0;border-radius:7px;background:var(--accent);color:white;height:39px;padding:0 16px;display:flex;align-items:center;gap:20px;font:600 12px inherit;cursor:pointer;box-shadow:0 2px 4px #007f702c}.primary:hover{background:var(--accent-dark)}.primary span:last-child{font-size:16px}.hint{font-size:10px;color:#a1acad}.error{margin-top:15px;border:1px solid #f3d9d3;border-radius:7px;padding:10px 12px;background:#fff8f6;color:#ae5345;font-size:12px}.result-card{margin-bottom:16px;border-color:#dbece8;background:linear-gradient(130deg,#fff 40%,#f8fcfb)}.result-top{display:flex;align-items:center;justify-content:space-between}.result-top h2{font-size:15px}.result-badge{padding:5px 9px;border-radius:20px;background:#e8f4f0;color:#398174;font-size:10px}.equation{margin:19px 0 16px;padding:20px 17px;border-radius:8px;background:#f5f9f8;color:#243b3b;font:500 19px/1.6 "DM Sans","Noto Sans SC",sans-serif;overflow-wrap:anywhere;letter-spacing:.1px}.result-actions{display:flex;gap:8px}.copy-button{height:34px;border:1px solid #b8d9d2;border-radius:6px;padding:0 12px;background:#edf7f4;color:#167768;font:500 11px inherit;cursor:pointer}.copy-button:hover{background:#e2f2ed}.copy-button.secondary{background:#fff;border-color:#e0e7e7;color:#627377}.copy-button.secondary:hover{background:#f7f9f9}.history-panel{padding-bottom:10px}.count{min-width:21px;height:19px;display:grid;place-items:center;border-radius:10px;background:#f0f4f3;color:#81908e;font-size:10px}.text-button{border:0;background:transparent;color:#899698;font:500 11px inherit;cursor:pointer}.text-button:hover{color:#ad554a}.history-list{border-top:1px solid #edf0f0}.history-item{min-height:51px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f0f2f2;padding:8px 0}.history-expression{flex:1;min-width:0;border:0;background:transparent;text-align:left;color:#536267;font:400 12px inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;padding:7px 0}.history-expression:hover{color:var(--accent-dark)}.history-actions{display:flex;gap:4px}.icon-button{border:1px solid transparent;background:transparent;border-radius:5px;padding:5px 7px;color:#879495;font:500 10px inherit;cursor:pointer}.icon-button:hover{border-color:#e1ebea;background:#f5f9f8;color:var(--accent)}.empty-state{text-align:center;padding:27px 0 31px;color:#9daaa9}.empty-state>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4f7f6;color:#8da19c;font-size:16px}.empty-state p{margin:10px 0 4px;font-size:12px;color:#78898b}.empty-state small{font-size:10px}footer{display:flex;justify-content:center;gap:9px;padding:19px 0;color:#98a4a4;font-size:10px}.toast{position:fixed;left:50%;bottom:27px;transform:translate(-50%,10px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:8px;background:#263a39;color:#fff;font-size:12px;box-shadow:0 5px 20px #0002;transition:all .2s;z-index:5;max-width:calc(100vw - 32px);text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}@media(max-width:650px){body{padding:27px 13px 22px}.panel{padding:21px 17px}header{margin-bottom:23px;gap:12px}.brand-mark{width:45px;height:45px;border-radius:13px}h1{font-size:19px}.header-note{display:none}.operand-grid{grid-template-columns:1fr 28px 1fr;gap:5px}.input-row{height:47px}.input-row input{padding:0 9px;font-size:14px}.input-row select{width:39%;padding:0 4px;font-size:10px}.operator-chip{width:25px;height:25px}.options-row{align-items:flex-start;flex-direction:column;gap:16px}.segmented button{padding:8px 10px}.precision{width:100%}.precision-control{justify-content:space-between}.microcopy{display:none}.equation{font-size:16px;padding:15px 12px}.history-expression{font-size:11px}.history-actions{gap:0}footer{font-size:9px;gap:5px}}
+
+</style></head>
+<body><main class="shell"><header><div class="brand-mark">∑</div><div><p class="eyebrow">PRECISION WORKSPACE</p><h1>论文与工程数据计算器</h1><p class="subtitle">精确计算 · 灵活单位 · 纯文本复制</p></div><div class="header-note">本地保存<br><span>数据仅保存在当前浏览器</span></div></header>
+<section class="panel calculator"><div class="section-title"><div><span class="step">01</span><h2>输入与计算</h2></div><span class="microcopy">支持小数、负数及科学计数法</span></div>
+<div class="operand-grid"><label class="field"><span class="field-label">数字 A</span><div class="input-row"><input id="a" inputmode="decimal" autocomplete="off" placeholder="例如 7.5" aria-label="数字 A"><select id="unitA" aria-label="数字 A 的单位"></select></div></label><div class="operator-chip" aria-hidden="true">+</div><label class="field"><span class="field-label">数字 B</span><div class="input-row"><input id="b" inputmode="decimal" autocomplete="off" placeholder="例如 2" aria-label="数字 B"><select id="unitB" aria-label="数字 B 的单位"></select></div></label></div>
+<div class="options-row"><fieldset><legend>运算方式</legend><div class="segmented" id="operators"><button type="button" data-op="+" class="active" aria-pressed="true">加法 <b>+</b></button><button type="button" data-op="−" aria-pressed="false">减法 <b>−</b></button><button type="button" data-op="×" aria-pressed="false">乘法 <b>×</b></button><button type="button" data-op="÷" aria-pressed="false">除法 <b>÷</b></button></div></fieldset><label class="precision"><span>结果小数位</span><div class="precision-control"><select id="precision" aria-label="结果小数位数"><option value="0">0 位</option><option value="1">1 位</option><option value="2" selected>2 位</option><option value="3">3 位</option><option value="4">4 位</option><option value="5">5 位</option></select><span>固定保留所选位数</span></div></label></div>
+<div class="actions"><button id="calculate" class="primary"><span>计算</span><span aria-hidden="true">→</span></button><span class="hint">Enter 快速计算</span></div><div id="error" class="error" role="alert" hidden></div></section>
+<section id="resultCard" class="panel result-card" hidden><div class="result-top"><div><p class="eyebrow">CALCULATION RESULT</p><h2>计算结果</h2></div><span class="result-badge">已计算</span></div><div id="equation" class="equation" aria-live="polite"></div><div class="result-actions"><button id="copyEquation" class="copy-button">▣ <span>复制完整算式</span></button><button id="copyResult" class="copy-button secondary">▣ <span>仅复制结果</span></button></div></section>
+<section class="panel history-panel"><div class="section-title"><div><span class="step">02</span><h2>计算历史</h2><span id="historyCount" class="count">0</span></div><button id="clearHistory" class="text-button" type="button">清空记录</button></div><div id="history" class="history-list"></div><div id="emptyHistory" class="empty-state"><span>↻</span><p>还没有计算记录</p><small>完成一次计算后，记录会自动保存在这里</small></div></section>
+<footer><span>十进制精确运算</span><span>·</span><span>单位不自动换算</span><span>·</span><span>复制仅包含纯文本</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div><script>
+const UNIT_GROUPS = {
+  长度: ['mm','cm','m','km'], 质量: ['mg','g','kg','t'], 时间: ['ms','s','min','h','d'],
+  速度: ['m/s','km/h'], 面积: ['mm²','cm²','m²','km²'], 体积: ['mL','L','m³'], 温度: ['℃','K'],
+  电学: ['mV','V','mA','A','Ω','kΩ','W','kW'], 力学: ['N','kN','Pa','kPa','MPa','J','kJ'], 其他: ['%','°']
+};
+export const BUILTIN_UNITS = Object.values(UNIT_GROUPS).flat();
+const SPECIAL = new Set(['℃','K','%','°']);
+const powLabel = n => n === 1 ? '' : n === 2 ? '²' : n === 3 ? '³' : `^${n}`;
+
+export function parseDecimal(value) {
+  const s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) throw Error('请输入有效数字（支持小数和科学计数法）。');
+  const [mantissa, expText] = s.toLowerCase().split('e');
+  const exp = Number(expText || 0);
+  if (!Number.isInteger(exp) || Math.abs(exp) > 1000) throw Error('数值超出支持范围（科学计数法指数最大为 ±1000）。');
+  const neg = mantissa.startsWith('-');
+  const raw = mantissa.replace(/^[+-]/, '');
+  const [whole, frac = ''] = raw.split('.');
+  let coefficient = BigInt((whole || '0') + frac);
+  let scale = frac.length - exp;
+  if (scale < 0) { coefficient *= 10n ** BigInt(-scale); scale = 0; }
+  if (scale > 1000) throw Error('数值精度超出支持范围。');
+  return { n: neg ? -coefficient : coefficient, scale };
+}
+const pow10 = n => 10n ** BigInt(n);
+function normalized(n, scale) {
+  while (scale > 0 && n % 10n === 0n) { n /= 10n; scale--; }
+  return { n, scale };
+}
+export function calculateDecimal(aText, bText, op, precision) {
+  const a = parseDecimal(aText), b = parseDecimal(bText);
+  if (!Number.isInteger(precision) || precision < 0 || precision > 5) throw Error('小数位数必须为 0～5。');
+  let n, scale;
+  if (op === '+' || op === '−') {
+    scale = Math.max(a.scale, b.scale);
+    n = a.n * pow10(scale - a.scale) + (op === '+' ? b.n : -b.n) * pow10(scale - b.scale);
+  } else if (op === '×') { n = a.n * b.n; scale = a.scale + b.scale; }
+  else if (op === '÷') {
+    if (b.n === 0n) throw Error('除数不能为零。');
+    const shift = precision + b.scale - a.scale;
+    let numerator = a.n, denominator = b.n;
+    if (shift >= 0) numerator *= pow10(shift); else denominator *= pow10(-shift);
+    let q = numerator / denominator, r = numerator % denominator;
+    if ((r < 0n ? -r : r) * 2n >= (denominator < 0n ? -denominator : denominator)) q += (numerator < 0n) !== (denominator < 0n) ? -1n : 1n;
+    n = q; scale = precision;
+  } else throw Error('不支持的运算符。');
+  return normalized(n, scale);
+}
+export function formatDecimal(value, precision) {
+  const n = value.n, scale = value.scale;
+  const neg = n < 0n, abs = neg ? -n : n;
+  let digits = abs.toString();
+  if (scale > precision) {
+    const divisor = pow10(scale - precision);
+    let q = abs / divisor;
+    if (abs % divisor * 2n >= divisor) q++;
+    digits = q.toString();
+  } else if (scale < precision) digits = (abs * pow10(precision - scale)).toString();
+  if (precision) digits = digits.padStart(precision + 1, '0');
+  const body = precision ? `${digits.slice(0, -precision) || '0'}.${digits.slice(-precision)}` : digits;
+  return `${neg && BigInt(digits) !== 0n ? '-' : ''}${body}`;
+}
+function parseUnit(unit) {
+  const result = new Map();
+  if (!unit) return result;
+  if (SPECIAL.has(unit)) throw Error(`“${unit}”是特殊单位，暂不支持参与乘除运算。`);
+  const parts = unit.replace(/·/g, '*').split('/');
+  parts.forEach((part, index) => {
+    for (const token of part.split('*').filter(Boolean)) {
+      const m = token.match(/^(.*?)(?:\^(-?\d+)|([²³]))?$/u);
+      if (!m || !m[1]) throw Error(`单位“${unit}”格式无效。`);
+      const base = m[1], exponent = m[2] ? Number(m[2]) : m[3] === '²' ? 2 : m[3] === '³' ? 3 : 1;
+      const signed = exponent * (index ? -1 : 1);
+      result.set(base, (result.get(base) || 0) + signed);
+    }
+  });
+  return result;
+}
+export function combineUnits(a, b, op) {
+  if (op === '+' || op === '−') {
+    if (a && b && a !== b) throw Error(`加减要求单位完全一致（当前为“${a}”和“${b}”）；第一版不自动换算。`);
+    return a || b;
+  }
+  if (!a) {
+    if (op === '÷' && b) {
+      const denominator = parseUnit(b);
+      const negated = [...denominator].map(([base, exponent]) => `${base}${powLabel(exponent)}`).join('·');
+      return `1/${negated}`;
+    }
+    return b;
+  }
+  if (!b) return a;
+  const out = parseUnit(a), rhs = parseUnit(b), sign = op === '×' ? 1 : -1;
+  for (const [base, exponent] of rhs) out.set(base, (out.get(base) || 0) + exponent * sign);
+  const pos = [], neg = [];
+  for (const [base, exponent] of out) {
+    if (!exponent) continue;
+    const term = `${base}${powLabel(Math.abs(exponent))}`;
+    (exponent > 0 ? pos : neg).push(term);
+  }
+  const numerator = pos.join('·') || (neg.length ? '1' : '');
+  return `${numerator}${neg.length ? `/${neg.join('·')}` : ''}`;
+}
+export function validateUnit(unit) {
+  if (!unit) return;
+  if (unit.length > 32 || /[\s\u0000-\u001f=+×÷]/u.test(unit)) throw Error('单位最多 32 个字符，且不能包含空格、等号或运算符。');
+  if (/[/·*^²³]/u.test(unit)) parseUnit(unit);
+}
+
+
+const $ = id => document.getElementById(id);
+const STORE = { history: 'precision-calc.history.v1', custom: 'precision-calc.units.v1' };
+let operator = '+', latest = null, toastTimer;
+const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
+let customUnits = read(STORE.custom, []);
+let historyItems = read(STORE.history, []);
+if (!Array.isArray(customUnits)) customUnits = [];
+if (!Array.isArray(historyItems)) historyItems = [];
+
+function makeUnitSelect(select) {
+  const known = BUILTIN_UNITS;
+  select.innerHTML = '<option value="">无单位</option>';
+  for (const [group, units] of Object.entries(UNIT_GROUPS)) {
+    const optgroup = document.createElement('optgroup'); optgroup.label = group;
+    units.forEach(unit => { const option = document.createElement('option'); option.value = unit; option.textContent = unit; optgroup.append(option); });
+    select.append(optgroup);
+  }
+  if (customUnits.length) {
+    const optgroup = document.createElement('optgroup'); optgroup.label = '自定义';
+    customUnits.filter(u => !known.includes(u)).forEach(unit => { const o = document.createElement('option'); o.value = unit; o.textContent = unit; optgroup.append(o); });
+    select.append(optgroup);
+  }
+  const add = document.createElement('option'); add.value = '__add__'; add.textContent = '＋ 添加自定义单位…'; select.append(add);
+}
+function refreshSelects() { for (const id of ['unitA','unitB']) { const s = $(id), v = s.value; makeUnitSelect(s); s.value = [...BUILTIN_UNITS, ...customUnits].includes(v) ? v : ''; } }
+refreshSelects();
+for (const id of ['unitA','unitB']) $(id).addEventListener('change', e => {
+  if (e.target.value !== '__add__') return;
+  const raw = window.prompt('输入自定义单位符号（例如 ppm 或 item）：');
+  if (raw === null) { e.target.value = ''; return; }
+  const unit = raw.trim();
+  try {
+    if (!unit) throw Error('单位不能为空。');
+    validateUnit(unit);
+    if (!customUnits.includes(unit) && !BUILTIN_UNITS.includes(unit)) { customUnits.push(unit); localStorage.setItem(STORE.custom, JSON.stringify(customUnits)); }
+    refreshSelects(); e.target.value = unit;
+  } catch (error) { showError(error.message); e.target.value = ''; }
+});
+
+function displayInput(raw) { return String(raw).trim(); }
+function formatExpression(item) {
+  const left = `${item.a}${item.unitA ? ` ${item.unitA}` : ''}`;
+  const right = `${item.b}${item.unitB ? ` ${item.unitB}` : ''}`;
+  return `${left} ${item.op} ${right} = ${item.result}${item.resultUnit ? ` ${item.resultUnit}` : ''}`;
+}
+function showError(message) { $('error').textContent = message; $('error').hidden = false; }
+function clearError() { $('error').hidden = true; $('error').textContent = ''; }
+function runCalculation() {
+  clearError();
+  const a = displayInput($('a').value), b = displayInput($('b').value), precision = Number($('precision').value);
+  if (!a || !b) return showError('请填写数字 A 和数字 B。');
+  try {
+    const value = calculateDecimal(a, b, operator, precision);
+    const result = formatDecimal(value, precision);
+    const resultUnit = combineUnits($('unitA').value, $('unitB').value, operator);
+    latest = { id: crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`, a, unitA: $('unitA').value, op: operator, b, unitB: $('unitB').value, result, resultUnit, precision, timestamp: Date.now() };
+    $('equation').textContent = formatExpression(latest); $('resultCard').hidden = false;
+    historyItems.unshift(latest); historyItems = historyItems.slice(0, 100); persistHistory(); renderHistory();
+  } catch (error) { showError(error.message || '计算失败，请检查输入。'); }
+}
+function persistHistory() { try { localStorage.setItem(STORE.history, JSON.stringify(historyItems)); } catch { showError('浏览器本地存储不可用，当前历史记录无法保存。'); } }
+function escapeText(value) { return String(value); }
+function renderHistory() {
+  const host = $('history'); host.replaceChildren(); $('historyCount').textContent = String(historyItems.length); $('emptyHistory').hidden = historyItems.length > 0;
+  for (const item of historyItems) {
+    const row = document.createElement('article'); row.className = 'history-item';
+    const main = document.createElement('button'); main.className = 'history-expression'; main.type = 'button'; main.textContent = formatExpression(item); main.title = '加载此记录以修改并重新计算';
+    main.addEventListener('click', () => { $('a').value = item.a; $('b').value = item.b; $('unitA').value = item.unitA || ''; $('unitB').value = item.unitB || ''; $('precision').value = item.precision; setOperator(item.op); $('resultCard').hidden = true; $('a').focus(); });
+    const actions = document.createElement('div'); actions.className = 'history-actions';
+    const copyEq = document.createElement('button'); copyEq.type = 'button'; copyEq.className = 'icon-button'; copyEq.textContent = '算式'; copyEq.title = '复制完整算式'; copyEq.addEventListener('click', () => copyPlain(formatExpression(item), '完整算式已复制'));
+    const copyR = document.createElement('button'); copyR.type = 'button'; copyR.className = 'icon-button'; copyR.textContent = '结果'; copyR.title = '仅复制结果'; copyR.addEventListener('click', () => copyPlain(`${item.result}${item.resultUnit ? ` ${item.resultUnit}` : ''}`, '计算结果已复制'));
+    actions.append(copyEq, copyR); row.append(main, actions); host.append(row);
+  }
+}
+renderHistory();
+function setOperator(op) { operator = op; document.querySelectorAll('#operators button').forEach(button => { const active = button.dataset.op === op; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); }); }
+document.querySelectorAll('#operators button').forEach(button => button.addEventListener('click', () => setOperator(button.dataset.op)));
+$('calculate').addEventListener('click', runCalculation);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.target.matches('button,select')) { e.preventDefault(); runCalculation(); } });
+async function copyPlain(text, success) {
+  try {
+    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') throw Error('当前浏览器不支持安全剪贴板写入。请通过 localhost/HTTPS 打开应用，并允许剪贴板权限。');
+    await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+    showToast(success);
+  } catch (error) { showToast(error.message?.includes('Clipboard') || error.name === 'NotAllowedError' ? '复制失败：请允许浏览器剪贴板权限，并通过 localhost 或 HTTPS 使用。' : `复制失败：${error.message || '浏览器拒绝访问剪贴板'}`); }
+}
+function showToast(message) { const el = $('toast'); el.textContent = message; el.classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('visible'), 2600); }
+$('copyEquation').addEventListener('click', () => latest && copyPlain(formatExpression(latest), '完整算式已复制'));
+$('copyResult').addEventListener('click', () => latest && copyPlain(`${latest.result}${latest.resultUnit ? ` ${latest.resultUnit}` : ''}`, '计算结果已复制'));
+$('clearHistory').addEventListener('click', () => { if (!historyItems.length) return; historyItems = []; persistHistory(); renderHistory(); showToast('历史记录已清空'); });
+
+</script></body></html>
+
