@@ -1,0 +1,24 @@
+name: Publish Windows calculator release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-release.yml"
+      - "论文与工程数据计算器.exe"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Create release and upload executable
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 "论文与工程数据计算器.exe" --title "论文与工程数据计算器 v1.0.0" --notes "Windows 离线版。下载 EXE 后双击运行，需要安装 Microsoft Edge。"
